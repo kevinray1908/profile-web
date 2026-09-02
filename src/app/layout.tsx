@@ -24,7 +24,7 @@ const zenkaku = Zen_Kaku_Gothic_New({
 });
 
 export const metadata: Metadata = {
-  title: "Personal Portfolio Website",
+  title: "kevin's portfolio",
   description: "Personal portfolio website. Built with Next.js, Tailwind CSS, and a playful desktop OS metaphor.",
 };
 
