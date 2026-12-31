@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kevin Rayhan Suxmono Portfolio
 
-## Getting Started
+A personal portfolio website for Kevin Rayhan Suxmono. It presents his background, skills, selected projects, and contact links.
 
-First, run the development server:
+## Pages
 
-```bash
+| Route | Content |
+| --- | --- |
+| `/` | Introduction and links to projects and contact channels. |
+| `/about` | Education, interests, internship experience, and profile photo. |
+| `/work` | Technical skills, education, and work history. |
+| `/projects` | Computer vision projects with video previews. |
+| `/faq` | Answers about skills, projects, and work. |
+| `/links` | Social profiles and email contact. |
+| `/tech-stack` | Technologies used to build this portfolio. |
+
+## Technology
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Roboto, Roboto Mono, and Zen Kaku Gothic New through `next/font`
+
+## Requirements
+
+- Node.js 20.9.0 or newer
+- npm
+
+## Run locally
+
+Install dependencies and start the development server:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js. The default is `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and start
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a production build before starting the production server:
 
-## Learn More
+```sh
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Lint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run ESLint with the project script:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+npm run lint
+```
 
-## Deploy on Vercel
+## Project files
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` contains the pages and global styles.
+- `src/components/` contains shared interface elements, including the navigation bar.
+- `public/` contains the profile photo, project media, and other static assets.

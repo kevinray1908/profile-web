@@ -1,27 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFDF6;
+  --foreground: #2A1E17;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-roboto);
+  --font-sans: var(--font-merriweather);
   --font-mono: var(--font-roboto-mono);
   --font-display: var(--font-zenkaku);
 
-  --color-surface: #f5f0e8;
-  --color-chrome: #333333;
-  --color-accent: #db2b39;
-  --color-dotred: #ff5f57;
-  --color-dotyellow: #febc2e;
-  --color-dotgreen: #28c840;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #FFF7EC;
+  --color-border: #E7D4C0;
+  --color-border-hover: #D9C3A8;
+  --color-accent: #D97706;
+  --color-accent-hover: #B45309;
+  --color-muted: #8A6D5B;
+  --color-warm: #F59E0B;
+  --color-ring: #D97706;
+  --color-shadow: 0 1px 2px rgba(42, 30, 23, 0.04);
+  --color-shadow-lg: 0 12px 32px -12px rgba(42, 30, 23, 0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 9999px;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-roboto);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-merriweather);
+}
+
+.page-enter {
+  animation: page-enter 800ms ease-out both;
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 800ms ease, opacity 800ms ease;
+}
+
+.faq-answer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  .faq-answer {
+    transition: none;
+  }
 }

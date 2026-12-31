@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto, Roboto_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Roboto_Mono, Zen_Kaku_Gothic_New, Merriweather } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["300", "400", "500", "700", "900"],
+const merriweather = Merriweather({
+  variable: "--font-merriweather",
+  weight: ["300", "400", "700", "900"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -24,12 +24,12 @@ const zenkaku = Zen_Kaku_Gothic_New({
 });
 
 export const metadata: Metadata = {
-  title: "kevin's portfolio",
-  description: "Personal portfolio website. Built with Next.js, Tailwind CSS, and a playful desktop OS metaphor.",
+  title: "Kevin Rayhan Suxmono — Web & App Developer",
+  description: "Portofolio pribadi Kevin Rayhan Suxmono. Web & App Developer, Computer Vision, dan Embedded Systems. Tergajar di Surabaya.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f0e8",
+  themeColor: "#FFFDF6",
 };
 
 export default function RootLayout({
@@ -40,11 +40,11 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${roboto.variable} ${robotoMono.variable} ${zenkaku.variable} h-full antialiased`}
+      className={`${robotoMono.variable} ${zenkaku.variable} ${merriweather.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col overflow-hidden">
+      <body className="min-h-full flex flex-col overflow-x-hidden selection:bg-accent selection:text-background">
+        <Navbar />
         {children}
-        <SpeedInsights />
       </body>
     </html>
   );
